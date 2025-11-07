@@ -1,0 +1,66 @@
+# Reglas del sistema experto respiratorio 
+reglas:
+  - id: R_ASMA_1
+    nombre: Asma - tipica
+    si:
+      - sibilancias: true
+      - tos_nocturna: true
+    entonces:
+      diagnostico: Asma
+      certeza: 0.9
+      explicacion: "Sibilancias y tos nocturna"
+
+  - id: R_ASMA_2
+    nombre: Asma - alergica
+    si:
+      - sibilancias: true
+      - antecedente_alergia: true
+    entonces:
+      diagnostico: Asma
+      certeza: 0.85
+      explicacion: "Sibilancias con antecedentes de alergia"
+
+  - id: R_NEUMONIA_1
+    nombre: Neumonía - tipica
+    si:
+      - fiebre_alta: true
+      - tos_productiva: true
+      - disnea_aguda: true
+      - crepitantes: true
+    entonces:
+      diagnostico: Neumonia
+      certeza: 0.85
+      explicacion: "Fiebre alta, tos productiva, disnea aguda y crepitantes"
+
+  - id: R_BRONQUITIS_1
+    nombre: Bronquitis aguda - tipica
+    si:
+      - tos: true
+      - sintomas_menor_3semanas: true
+      - consolidacion_rx: false
+    entonces:
+      diagnostico: Bronquitis_aguda
+      certeza: 0.75
+      explicacion: "Tos de inicio reciente sin consolidación en radiografía"
+
+  - id: R_EPOC_1
+    nombre: EPOC - tipica
+    si:
+      - tos_cronica: true
+      - esputo_cronico: true
+      - antecedente_tabaquismo: true
+    entonces:
+      diagnostico: EPOC
+      certeza: 0.9
+      explicacion: "Tos crónica, esputo crónico y tabaquismo"
+
+  - id: R_COVID_1
+    nombre: COVID-19 - tipica
+    si:
+      - fiebre: true
+      - tos: true
+      - anosmia: true
+    entonces:
+      diagnostico: COVID19
+      certeza: 0.8
+      explicacion: "Fiebre, tos y pérdida de olfato (anosmia)"
